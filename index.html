@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>SÓCRATES | Advocacia & Consultoria Estratégica</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+:root {
+  --bg: #06060A;
+  --bg-2: #0B0B12;
+  --bg-3: #10101A;
+  --card: #13131F;
+  --card-2: #1A1A2A;
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --gold-dim: rgba(201,168,76,0.15);
+  --blue: #1A56E8;
+  --blue-glow: rgba(26,86,232,0.3);
+  --text: #F0EDE8;
+  --muted: #8A8A9A;
+  --muted-2: #5A5A6E;
+  --border: rgba(255,255,255,0.07);
+  --border-gold: rgba(201,168,76,0.25);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── CURSOR CUSTOM ── */
+#cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease, width 0.3s, height 0.3s, background 0.3s;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: normal;
+}
+#cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.5);
+  border-radius: 50%;
+  position: fixed; top:0; left:0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.4s cubic-bezier(0.23,1,0.32,1), width 0.4s, height 0.4s, opacity 0.3s;
+  transform: translate(-50%,-50%);
+}
+body:hover #cursor { opacity:1; }
+.cursor-hover #cursor { width:8px; height:8px; background: var(--gold-light); }
+.cursor-hover #cursor-ring { width:52px; height:52px; border-color: var(--gold); opacity:0.7; }
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.4;
+}
+
+/* ── CANVAS BG PARTICLES ── */
+#bg-canvas {
+  position: fixed; top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── NAVIGATION ── */
+.nav {
+  position: fixed; top:0; width:100%; z-index:100;
+  padding: 0;
+  transition: all 0.4s ease;
+}
+.nav.scrolled {
+  background: rgba(6,6,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+.nav-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.4rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+.logo-dot { color: var(--gold); font-size: 2.4rem; line-height: 1; }
+.logo-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--muted);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: -4px;
+}
+
+.nav-links { display:flex; gap:2.5rem; align-items:center; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.3s;
+}
+.nav-links a::after {
+  content:'';
+  position:absolute;
+  bottom:-3px; left:0;
+  width:0%; height:1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a:hover::after { width:100%; }
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--border-gold);
+  color: var(--gold);
+  padding: 0.65rem 1.5rem;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.nav-cta::before {
+  content:'';
+  position:absolute; inset:0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  z-index:-1;
+}
+.nav-cta:hover { color: var(--bg); border-color: var(--gold); }
+.nav-cta:hover::before { transform: scaleX(1); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index:2;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 100%);
+  pointer-events:none;
+}
+
+.hero-orb {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(120px);
+  pointer-events:none;
+}
+.hero-orb-1 { width:600px;height:600px; top:-200px;left:-150px; background:radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%); }
+.hero-orb-2 { width:500px;height:500px; bottom:-100px;right:-100px; background:radial-gradient(circle, rgba(26,86,232,0.1) 0%, transparent 70%); }
+
+.hero-inner {
+  position:relative;
+  text-align: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  padding-top: 8rem;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--border-gold);
+  background: rgba(201,168,76,0.05);
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  margin-bottom: 2.5rem;
+  animation: fadeInDown 0.8s ease both;
+}
+.hero-badge-dot {
+  width:6px;height:6px;
+  background:var(--gold);
+  border-radius:50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero-badge span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--gold-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.5rem;
+  animation: fadeInUp 1s 0.2s ease both;
+}
+.hero-title-line2 {
+  font-style: italic;
+  color: var(--gold);
+  display: block;
+  animation: fadeInUp 1s 0.4s ease both;
+}
+.hero-title-line3 {
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  color: var(--muted);
+  display: block;
+  animation: fadeInUp 1s 0.6s ease both;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--muted);
+  max-width: 650px;
+  margin: 2.5rem auto 3.5rem;
+  line-height: 1.8;
+  animation: fadeInUp 1s 0.7s ease both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 1s 0.9s ease both;
+}
+
+.btn-gold {
+  padding: 1rem 2.8rem;
+  background: var(--gold);
+  color: var(--bg);
+  border: none;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all 0.3s;
+  position:relative;
+  overflow:hidden;
+}
+.btn-gold::after {
+  content:'';
+  position:absolute;
+  top:-50%; left:-60%;
+  width:30%; height:200%;
+  background:rgba(255,255,255,0.2);
+  transform:skewX(-20deg);
+  transition:left 0.4s ease;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow:0 15px 40px rgba(201,168,76,0.35); }
+.btn-gold:hover::after { left:130%; }
+
+.btn-outline {
+  padding: 1rem 2.8rem;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  position:absolute;
+  bottom:2.5rem;
+  left:50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeIn 1s 1.5s ease both;
+  opacity:0;
+}
+.scroll-indicator span {
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  color:var(--muted-2);
+  text-transform:uppercase;
+}
+.scroll-line {
+  width:1px; height:50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollDown 1.5s infinite;
+}
+@keyframes scrollDown {
+  0%{transform:scaleY(0);transform-origin:top;opacity:0}
+  50%{transform:scaleY(1);transform-origin:top;opacity:1}
+  100%{transform:scaleY(1);transform-origin:bottom;opacity:0}
+}
+
+/* ── STATS BAR ── */
+.stats-bar {
+  position:relative;
+  z-index:2;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background: var(--bg-2);
+}
+.stats-inner {
+  max-width:1400px;
+  margin:0 auto;
+  padding:0 3rem;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  divide-x: 1px solid var(--border);
+}
+.stat-item {
+  padding: 3rem 2rem;
+  text-align:center;
+  border-right:1px solid var(--border);
+  position:relative;
+  overflow:hidden;
+  transition: background 0.3s;
+}
+.stat-item:last-child { border-right: none; }
+.stat-item::before {
+  content:'';
+  position:absolute;
+  bottom:0; left:50%;
+  transform:translateX(-50%);
+  width:0%; height:2px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+.stat-item:hover::before { width:60%; }
+.stat-item:hover { background: rgba(201,168,76,0.03); }
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 600;
+  color: var(--gold);
+  line-height:1;
+  display:block;
+}
+.stat-suffix { font-size:2rem; }
+.stat-label {
+  font-family: var(--font-mono);
+  font-size:0.7rem;
+  color:var(--muted);
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  margin-top:0.5rem;
+  display:block;
+}
+
+/* ── COMMON SECTION STYLES ── */
+.section {
+  position:relative;
+  z-index:2;
+  padding: 9rem 0;
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 3rem;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size:0.7rem;
+  letter-spacing:0.25em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.section-kicker::before {
+  content:'';
+  width:30px; height:1px;
+  background:var(--gold);
+  flex-shrink:0;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem,5vw,5rem);
+  font-weight:300;
+  line-height:1.05;
+  letter-spacing:-0.02em;
+}
+.section-title em { font-style:italic; color:var(--gold); }
+
+/* ── AREAS DE ATUAÇÃO ── */
+.areas-section { background: var(--bg); }
+.areas-header {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  align-items:end;
+  margin-bottom:5rem;
+}
+.areas-desc {
+  font-size:1.1rem;
+  color:var(--muted);
+  line-height:1.8;
+  padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+
+.areas-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+
+.area-card {
+  background: var(--bg-2);
+  padding: 3rem;
+  position:relative;
+  overflow:hidden;
+  transition: background 0.4s;
+  text-decoration:none;
+  color:var(--text);
+  display:block;
+}
+.area-card::after {
+  content:'';
+  position:absolute;
+  bottom:0; left:0;
+  width:100%; height:2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  transform: scaleX(0);
+  transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.area-card:hover { background: var(--bg-3); }
+.area-card:hover::after { transform:scaleX(1); }
+.area-card:hover .area-icon { color: var(--gold-light); transform:scale(1.1); }
+.area-card:hover .area-arrow { opacity:1; transform:translate(0,0); }
+
+.area-num {
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  color:var(--muted-2);
+  letter-spacing:0.15em;
+  margin-bottom:2rem;
+}
+.area-icon {
+  font-size:2rem;
+  color:var(--gold);
+  margin-bottom:1.5rem;
+  display:block;
+  transition: all 0.3s;
+}
+.area-title {
+  font-family:var(--font-display);
+  font-size:1.7rem;
+  font-weight:400;
+  margin-bottom:0.8rem;
+  line-height:1.15;
+}
+.area-desc {
+  font-size:0.9rem;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:1.5rem;
+}
+.area-tags {
+  display:flex; flex-wrap:wrap; gap:0.4rem;
+  margin-top:auto;
+}
+.area-tag {
+  font-family:var(--font-mono);
+  font-size:0.62rem;
+  color:var(--muted-2);
+  border:1px solid var(--border);
+  padding:0.2rem 0.6rem;
+  border-radius:2px;
+  letter-spacing:0.08em;
+}
+.area-arrow {
+  position:absolute; top:2rem; right:2rem;
+  color:var(--gold);
+  font-size:1.2rem;
+  opacity:0;
+  transform:translate(-5px,5px);
+  transition:all 0.3s;
+}
+
+/* ── PROCESSO / METODOLOGIA ── */
+.process-section {
+  background:var(--bg-2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.process-grid {
+  display:grid;
+  grid-template-columns:1fr 1.6fr;
+  gap:8rem;
+  align-items:center;
+}
+.process-sticky { position:sticky; top:8rem; }
+.process-subtitle {
+  font-size:1rem;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:1.5rem;
+  margin-bottom:2.5rem;
+}
+
+.process-steps { display:flex; flex-direction:column; gap:0; }
+.process-step {
+  display:grid;
+  grid-template-columns:80px 1fr;
+  gap:2rem;
+  padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:all 0.3s;
+  position:relative;
+}
+.process-step:first-child { border-top:1px solid var(--border); }
+.process-step.active { background:none; }
+.process-step-num {
+  font-family:var(--font-display);
+  font-size:3.5rem;
+  font-weight:300;
+  color:var(--muted-2);
+  transition: color 0.3s;
+  line-height:1;
+  padding-top:0.2rem;
+}
+.process-step.active .process-step-num { color:var(--gold); }
+.process-step-content h3 {
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  font-weight:400;
+  margin-bottom:0.5rem;
+  transition:color 0.3s;
+}
+.process-step.active .process-step-content h3 { color:var(--gold); }
+.process-step-content p {
+  font-size:0.95rem;
+  color:var(--muted);
+  line-height:1.7;
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease, opacity 0.3s;
+  opacity:0;
+}
+.process-step.active .process-step-content p {
+  max-height:200px;
+  opacity:1;
+}
+.process-step-bar {
+  position:absolute;
+  left:0; top:0;
+  width:2px; height:0%;
+  background:var(--gold);
+  transition:height 0.4s ease;
+}
+.process-step.active .process-step-bar { height:100%; }
+
+/* ── DIFERENCIAIS ── */
+.diff-section { background:var(--bg); }
+.diff-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  margin-top:4rem;
+}
+.diff-item {
+  background:var(--bg-2);
+  padding:3.5rem;
+  display:flex;
+  gap:2rem;
+  align-items:flex-start;
+  transition:background 0.3s;
+}
+.diff-item:hover { background:var(--bg-3); }
+.diff-icon-wrap {
+  width:48px; height:48px;
+  border:1px solid var(--border-gold);
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  color:var(--gold);
+  font-size:1.2rem;
+  transition:all 0.3s;
+}
+.diff-item:hover .diff-icon-wrap {
+  background:var(--gold);
+  color:var(--bg);
+}
+.diff-text h3 {
+  font-family:var(--font-display);
+  font-size:1.4rem;
+  font-weight:400;
+  margin-bottom:0.7rem;
+}
+.diff-text p {
+  font-size:0.9rem;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* ── CASES / RESULTADOS ── */
+.cases-section {
+  background: var(--bg-2);
+  border-top:1px solid var(--border);
+  overflow:hidden;
+}
+.cases-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  margin-bottom:4rem;
+}
+.cases-track-wrap {
+  overflow:hidden;
+  margin-left:-3rem;
+  margin-right:-3rem;
+}
+.cases-track {
+  display:flex;
+  gap:1.5rem;
+  padding:0 3rem;
+  transition:transform 0.6s cubic-bezier(0.23,1,0.32,1);
+}
+.case-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:2.5rem;
+  min-width:380px;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.3s, transform 0.3s;
+}
+.case-card:hover { border-color:var(--border-gold); transform:translateY(-4px); }
+.case-area {
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  color:var(--gold);
+  text-transform:uppercase;
+  margin-bottom:1rem;
+}
+.case-title {
+  font-family:var(--font-display);
+  font-size:1.5rem;
+  font-weight:400;
+  margin-bottom:1rem;
+  line-height:1.25;
+}
+.case-desc {
+  font-size:0.88rem;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+.case-result {
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  padding:1rem 1.5rem;
+  background:rgba(201,168,76,0.06);
+  border:1px solid var(--border-gold);
+  border-radius:2px;
+}
+.case-result-icon { color:var(--gold); font-size:1rem; }
+.case-result-text {
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--gold-light);
+}
+.case-nav {
+  display:flex;
+  gap:0.75rem;
+  margin-top:3rem;
+  justify-content:center;
+}
+.case-nav-btn {
+  width:42px; height:42px;
+  border:1px solid var(--border);
+  background:transparent;
+  border-radius:2px;
+  color:var(--muted);
+  font-size:1rem;
+  cursor:none;
+  display:flex; align-items:center; justify-content:center;
+  transition:all 0.3s;
+}
+.case-nav-btn:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── DEPOIMENTOS ── */
+.testimonials-section {
+  background:var(--bg);
+  border-top:1px solid var(--border);
+}
+.testimonials-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+  margin-top:4rem;
+}
+.testimonial-card {
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:3px;
+  padding:2.5rem;
+  position:relative;
+  transition:border-color 0.3s, transform 0.3s;
+}
+.testimonial-card:hover { border-color:var(--border-gold); transform:translateY(-4px); }
+.testimonial-stars {
+  display:flex; gap:0.3rem; margin-bottom:1.5rem;
+}
+.testimonial-stars i { color:var(--gold); font-size:0.8rem; }
+.testimonial-quote-mark {
+  font-family:var(--font-display);
+  font-size:5rem;
+  color:var(--border-gold);
+  line-height:0.5;
+  margin-bottom:1rem;
+}
+.testimonial-text {
+  font-size:0.95rem;
+  color:var(--muted);
+  line-height:1.8;
+  font-style:italic;
+  margin-bottom:2rem;
+}
+.testimonial-author {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+}
+.testimonial-avatar {
+  width:42px; height:42px;
+  border-radius:50%;
+  background:var(--card-2);
+  border:1px solid var(--border-gold);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  color:var(--gold);
+  flex-shrink:0;
+}
+.testimonial-name {
+  font-weight:600;
+  font-size:0.95rem;
+}
+.testimonial-role {
+  font-size:0.8rem;
+  color:var(--muted);
+  margin-top:0.1rem;
+}
+
+/* ── FAQ ── */
+.faq-section {
+  background:var(--bg-2);
+  border-top:1px solid var(--border);
+}
+.faq-grid {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:8rem;
+  margin-top:4rem;
+}
+.faq-list { display:flex; flex-direction:column; }
+.faq-item {
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+.faq-question {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:1.8rem 0;
+  cursor:pointer;
+  gap:1rem;
+}
+.faq-question h3 {
+  font-family:var(--font-display);
+  font-size:1.25rem;
+  font-weight:400;
+  transition:color 0.3s;
+}
+.faq-question:hover h3 { color:var(--gold); }
+.faq-icon {
+  width:28px; height:28px;
+  border:1px solid var(--border);
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  font-size:0.75rem;
+  flex-shrink:0;
+  transition:all 0.3s;
+}
+.faq-item.open .faq-icon {
+  border-color:var(--gold);
+  color:var(--gold);
+  transform:rotate(45deg);
+}
+.faq-answer {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+}
+.faq-answer p {
+  padding-bottom:1.5rem;
+  color:var(--muted);
+  font-size:0.95rem;
+  line-height:1.8;
+}
+
+.faq-cta-box {
+  background:var(--card);
+  border:1px solid var(--border-gold);
+  border-radius:3px;
+  padding:3rem;
+  height:fit-content;
+  position:sticky;
+  top:8rem;
+}
+.faq-cta-box h3 {
+  font-family:var(--font-display);
+  font-size:2rem;
+  font-weight:300;
+  margin-bottom:1rem;
+  line-height:1.15;
+}
+.faq-cta-box p {
+  font-size:0.95rem;
+  color:var(--muted);
+  line-height:1.7;
+  margin-bottom:2rem;
+}
+.contact-form {
+  display:flex;
+  flex-direction:column;
+  gap:1rem;
+}
+.form-group { display:flex; flex-direction:column; gap:0.4rem; }
+.form-label {
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.form-input, .form-select, .form-textarea {
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:2px;
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:0.9rem;
+  padding:0.8rem 1rem;
+  outline:none;
+  transition:border-color 0.3s;
+  cursor:none;
+  width:100%;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color:var(--gold);
+}
+.form-textarea { resize:vertical; min-height:90px; }
+.form-select option { background:var(--bg); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.form-submit {
+  background:var(--gold);
+  color:var(--bg);
+  border:none;
+  padding:1rem;
+  font-family:var(--font-body);
+  font-size:0.85rem;
+  font-weight:700;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  border-radius:2px;
+  cursor:none;
+  transition:all 0.3s;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.6rem;
+  margin-top:0.5rem;
+}
+.form-submit:hover { background:var(--gold-light); transform:translateY(-2px); box-shadow:0 10px 30px rgba(201,168,76,0.3); }
+.form-success {
+  display:none;
+  text-align:center;
+  padding:2rem;
+  color:var(--gold);
+  font-family:var(--font-display);
+  font-size:1.5rem;
+}
+.form-success i { font-size:2.5rem; display:block; margin-bottom:1rem; }
+
+/* ── CTA SECTION ── */
+.cta-section {
+  background:var(--bg);
+  border-top:1px solid var(--border);
+  overflow:hidden;
+  position:relative;
+  z-index:2;
+}
+.cta-inner {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+  min-height:400px;
+}
+.cta-left {
+  padding:6rem 5rem 6rem 3rem;
+  border-right:1px solid var(--border);
+}
+.cta-left h2 {
+  font-family:var(--font-display);
+  font-size:clamp(2.5rem,4vw,4rem);
+  font-weight:300;
+  line-height:1.05;
+  margin-top:1.5rem;
+  margin-bottom:1.5rem;
+}
+.cta-left h2 em { font-style:italic; color:var(--gold); }
+.cta-left p {
+  font-size:1rem;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:2.5rem;
+}
+.cta-right {
+  padding:6rem 3rem 6rem 5rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:1.5rem;
+  background:var(--bg-2);
+}
+.contact-option {
+  display:flex;
+  align-items:center;
+  gap:1.5rem;
+  padding:1.5rem;
+  border:1px solid var(--border);
+  border-radius:3px;
+  text-decoration:none;
+  color:var(--text);
+  transition:all 0.3s;
+  cursor:none;
+}
+.contact-option:hover { border-color:var(--border-gold); background:rgba(201,168,76,0.05); }
+.contact-option-icon {
+  width:48px; height:48px;
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.3rem;
+  flex-shrink:0;
+}
+.contact-option-icon.gold { background:var(--gold); color:var(--bg); }
+.contact-option-icon.green { background:#25D366; color:#fff; }
+.contact-option-icon.email { background:var(--blue); color:#fff; }
+.contact-option-title { font-weight:600; margin-bottom:0.2rem; }
+.contact-option-sub { font-size:0.85rem; color:var(--muted); }
+.contact-option-arrow { margin-left:auto; color:var(--muted); transition:all 0.3s; }
+.contact-option:hover .contact-option-arrow { color:var(--gold); transform:translateX(4px); }
+
+/* ── FOOTER ── */
+footer {
+  position:relative;
+  z-index:2;
+  background:var(--bg-2);
+  border-top:1px solid var(--border);
+  padding:4rem 0 2rem;
+}
+.footer-top {
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:4rem;
+  margin-bottom:4rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid var(--border);
+}
+.footer-logo { font-family:var(--font-display); font-size:2rem; font-weight:600; color:var(--text); text-decoration:none; letter-spacing:0.04em; }
+.footer-logo-dot { color:var(--gold); }
+.footer-tagline { font-size:0.85rem; color:var(--muted); margin-top:0.5rem; line-height:1.6; }
+.footer-col h4 {
+  font-family:var(--font-mono);
+  font-size:0.65rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted-2);
+  margin-bottom:1.5rem;
+}
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:0.8rem; }
+.footer-col ul li a {
+  font-size:0.9rem;
+  color:var(--muted);
+  text-decoration:none;
+  transition:color 0.3s;
+}
+.footer-col ul li a:hover { color:var(--gold); }
+.footer-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.footer-copy { font-size:0.8rem; color:var(--muted-2); }
+.footer-social { display:flex; gap:1rem; }
+.footer-social a {
+  width:36px; height:36px;
+  border:1px solid var(--border);
+  border-radius:2px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:0.85rem;
+  transition:all 0.3s;
+}
+.footer-social a:hover { border-color:var(--gold); color:var(--gold); }
+
+/* ── MARQUEE ── */
+.marquee-section {
+  position:relative;
+  z-index:2;
+  background:var(--bg-2);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+  padding:1.5rem 0;
+}
+.marquee-track {
+  display:flex;
+  gap:4rem;
+  animation:marquee 25s linear infinite;
+  width:max-content;
+}
+.marquee-item {
+  font-family:var(--font-display);
+  font-size:1.2rem;
+  font-style:italic;
+  color:var(--muted-2);
+  white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:2rem;
+}
+.marquee-dot { width:5px;height:5px;border-radius:50%;background:var(--gold);flex-shrink:0; }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+.reveal-left {
+  opacity:0;
+  transform:translateX(-30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible {
+  opacity:1;
+  transform:translateX(0);
+}
+.reveal-right {
+  opacity:0;
+  transform:translateX(30px);
+  transition:opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible {
+  opacity:1;
+  transform:translateX(0);
+}
+
+/* delay helpers */
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s}
+.d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+.d5{transition-delay:0.5s}
+
+/* MOBILE MENU BUTTON */
+.nav-toggle {
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:none;
+  padding:5px;
+  background:none;
+  border:none;
+}
+.nav-toggle span {
+  width:24px;height:2px;
+  background:var(--text);
+  border-radius:2px;
+  transition:all 0.3s;
+}
+
+@keyframes fadeIn { from{opacity:0}to{opacity:1} }
+@keyframes fadeInUp { from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)} }
+@keyframes fadeInDown { from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)} }
+
+/* ── TOAST ── */
+#toast {
+  position:fixed;
+  bottom:2rem; right:2rem;
+  background:var(--card);
+  border:1px solid var(--border-gold);
+  border-radius:3px;
+  padding:1rem 1.5rem;
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  z-index:1000;
+  transform:translateX(calc(100% + 3rem));
+  transition:transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  max-width:350px;
+}
+#toast.show { transform:translateX(0); }
+#toast i { color:var(--gold); font-size:1.2rem; }
+#toast-text { font-size:0.9rem; color:var(--text); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:1200px) {
+  .footer-top { grid-template-columns:1fr 1fr; gap:2.5rem; }
+}
+@media(max-width:1024px) {
+  .areas-grid { grid-template-columns:repeat(2,1fr); }
+  .process-grid { grid-template-columns:1fr; gap:4rem; }
+  .process-sticky { position:static; }
+  .diff-grid { grid-template-columns:1fr; }
+  .cta-inner { grid-template-columns:1fr; }
+  .cta-left { padding:4rem 3rem; border-right:none; border-bottom:1px solid var(--border); }
+  .cta-right { padding:4rem 3rem; }
+  .faq-grid { grid-template-columns:1fr; gap:3rem; }
+  .faq-cta-box { position:static; }
+  .testimonials-grid { grid-template-columns:repeat(2,1fr); }
+  .stats-inner { grid-template-columns:repeat(2,1fr); }
+  .stat-item:nth-child(2) { border-right:none; }
+  .areas-header { grid-template-columns:1fr; gap:1.5rem; }
+}
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .nav-toggle { display:flex; }
+  .hero-title { font-size:clamp(2.8rem,10vw,5rem); }
+  .container { padding:0 1.5rem; }
+  .areas-grid { grid-template-columns:1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .stats-inner { grid-template-columns:repeat(2,1fr); }
+  .cases-track .case-card { min-width:300px; }
+  .footer-top { grid-template-columns:1fr 1fr; gap:2rem; }
+  .footer-bottom { flex-direction:column; gap:1rem; }
+  .nav-inner { padding:1.2rem 1.5rem; }
+  .form-row { grid-template-columns:1fr; }
+  .cases-header { flex-direction:column; align-items:flex-start; gap:1rem; }
+}
+
+/* Progress bar top */
+#progress-bar {
+  position:fixed; top:0; left:0;
+  height:2px;
+  background:linear-gradient(90deg, var(--gold), var(--gold-light));
+  z-index:200;
+  width:0%;
+  transition:width 0.1s linear;
+}
+
+/* Mobile nav overlay */
+#mobile-nav {
+  position:fixed; inset:0;
+  background:rgba(6,6,10,0.98);
+  backdrop-filter:blur(20px);
+  z-index:150;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.3s;
+}
+#mobile-nav.open { opacity:1; pointer-events:all; }
+#mobile-nav a {
+  font-family:var(--font-display);
+  font-size:2.5rem;
+  font-weight:300;
+  color:var(--muted);
+  text-decoration:none;
+  transition:color 0.3s;
+}
+#mobile-nav a:hover { color:var(--gold); }
+#mobile-nav-close {
+  position:absolute; top:1.5rem; right:1.5rem;
+  background:none; border:none;
+  color:var(--muted); font-size:1.5rem; cursor:none;
+}
+</style>
+</head>
+<body>
+<div id="progress-bar"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- MOBILE NAV -->
+<div id="mobile-nav">
+  <button id="mobile-nav-close"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#servicos" onclick="closeMobileNav()">Serviços</a>
+  <a href="#processo" onclick="closeMobileNav()">Processo</a>
+  <a href="#cases" onclick="closeMobileNav()">Cases</a>
+  <a href="#contato" onclick="closeMobileNav()">Contato</a>
+</div>
+
+<!-- TOAST -->
+<div id="toast">
+  <i class="fa-solid fa-check-circle"></i>
+  <span id="toast-text">Mensagem enviada com sucesso!</span>
+</div>
+
+<!-- NAV -->
+<header class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      SÓCRATES<span class="logo-dot">.</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Processo</a>
+      <a href="#cases">Cases</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#contato" class="nav-cta">Agendar Consultoria</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span>Advocacia de Alto Desempenho · São Paulo, Brasil</span>
+    </div>
+    <h1 class="hero-title">
+      Sua defesa,
+      <span class="hero-title-line2">estrategicamente</span>
+      <span class="hero-title-line3">construída.</span>
+    </h1>
+    <p class="hero-subtitle">
+      Combinamos profundidade jurídica com inteligência estratégica para transformar desafios legais em vantagens competitivas reais.
+    </p>
+    <div class="hero-actions">
+      <a href="#contato" class="btn-gold">Agendar Consulta <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#servicos" class="btn-outline">Nossas Áreas <i class="fa-solid fa-chevron-down"></i></a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Direito Empresarial</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Propriedade Intelectual</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Compliance & LGPD</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tributário Estratégico</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>M&A & Fusões</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contencioso Arbitral</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contratos Internacionais</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Startups & Venture</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span>Direito Empresarial</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Propriedade Intelectual</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Compliance & LGPD</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tributário Estratégico</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>M&A & Fusões</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contencioso Arbitral</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Contratos Internacionais</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Startups & Venture</span>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="520" data-suffix="+">0</span>
+      <span class="stat-label">Casos de Sucesso</span>
+    </div>
+    <div class="stat-item reveal d1">
+      <span class="stat-num" data-target="15" data-suffix="">0</span>
+      <span class="stat-label">Anos de Experiência</span>
+    </div>
+    <div class="stat-item reveal d2">
+      <span class="stat-num" data-target="98" data-suffix="%">0</span>
+      <span class="stat-label">Taxa de Satisfação</span>
+    </div>
+    <div class="stat-item reveal d3">
+      <span class="stat-num" data-target="4" data-suffix="B+">0</span>
+      <span class="stat-label">Em Valor Protegido (R$)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ÁREAS DE ATUAÇÃO -->
+<section class="section areas-section" id="servicos">
+  <div class="container">
+    <div class="areas-header">
+      <div class="reveal-left">
+        <p class="section-kicker">Áreas de Atuação</p>
+        <h2 class="section-title">Onde cada <em>detalhe</em><br>importa.</h2>
+      </div>
+      <p class="areas-desc reveal-right">
+        Nossa equipe multidisciplinar atua nas fronteiras mais complexas do direito moderno, integrando expertise técnica com visão de negócios para resultados que transcendem o litígio.
+      </p>
+    </div>
+    <div class="areas-grid reveal">
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">01</div>
+        <i class="fa-solid fa-building area-icon"></i>
+        <h3 class="area-title">Direito Empresarial</h3>
+        <p class="area-desc">Estruturação societária, M&A, joint ventures e assessoria contínua para PMEs e grandes corporações.</p>
+        <div class="area-tags">
+          <span class="area-tag">Societário</span>
+          <span class="area-tag">M&A</span>
+          <span class="area-tag">Contratos</span>
+        </div>
+      </a>
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">02</div>
+        <i class="fa-solid fa-lightbulb area-icon"></i>
+        <h3 class="area-title">Propriedade Intelectual</h3>
+        <p class="area-desc">Proteção de marcas, patentes, software e ativos digitais. Segurança para suas inovações.</p>
+        <div class="area-tags">
+          <span class="area-tag">Marcas</span>
+          <span class="area-tag">Patentes</span>
+          <span class="area-tag">Direito Digital</span>
+        </div>
+      </a>
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">03</div>
+        <i class="fa-solid fa-shield-halved area-icon"></i>
+        <h3 class="area-title">Compliance & LGPD</h3>
+        <p class="area-desc">Implementação completa de políticas de conformidade e adequação à Lei Geral de Proteção de Dados.</p>
+        <div class="area-tags">
+          <span class="area-tag">LGPD</span>
+          <span class="area-tag">Compliance</span>
+          <span class="area-tag">Governança</span>
+        </div>
+      </a>
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">04</div>
+        <i class="fa-solid fa-money-check-dollar area-icon"></i>
+        <h3 class="area-title">Tributário Estratégico</h3>
+        <p class="area-desc">Planejamento fiscal, contencioso administrativo e judicial para otimizar o capital da empresa.</p>
+        <div class="area-tags">
+          <span class="area-tag">Planejamento Fiscal</span>
+          <span class="area-tag">Contencioso</span>
+        </div>
+      </a>
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">05</div>
+        <i class="fa-solid fa-rocket area-icon"></i>
+        <h3 class="area-title">Startups & Venture</h3>
+        <p class="area-desc">Estruturação jurídica para startups, rodadas de investimento, term sheets e shareholder agreements.</p>
+        <div class="area-tags">
+          <span class="area-tag">Captação</span>
+          <span class="area-tag">Equity</span>
+          <span class="area-tag">Cap Table</span>
+        </div>
+      </a>
+      <a href="#contato" class="area-card">
+        <i class="fa-solid fa-arrow-up-right-from-square area-arrow"></i>
+        <div class="area-num">06</div>
+        <i class="fa-solid fa-gavel area-icon"></i>
+        <h3 class="area-title">Arbitragem & Litígio</h3>
+        <p class="area-desc">Representação em câmaras arbitrais nacionais e internacionais. Litígio estratégico de alta complexidade.</p>
+        <div class="area-tags">
+          <span class="area-tag">CAM</span>
+          <span class="area-tag">ICC</span>
+          <span class="area-tag">CCI</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESSO -->
+<section class="section process-section" id="processo">
+  <div class="container">
+    <div class="process-grid">
+      <div class="process-sticky">
+        <p class="section-kicker reveal-left">Nossa Metodologia</p>
+        <h2 class="section-title reveal-left d1">Como <em>transformamos</em> seu caso.</h2>
+        <p class="process-subtitle reveal-left d2">
+          Uma abordagem de quatro etapas rigorosamente testada, que garante clareza, estratégia e resultados superiores em cada mandato.
+        </p>
+        <a href="#contato" class="btn-gold reveal-left d3" style="display:inline-flex;">
+          Iniciar Agora <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+      <div class="process-steps reveal-right">
+        <div class="process-step active" data-step="0">
+          <div class="process-step-bar"></div>
+          <div class="process-step-num">01</div>
+          <div class="process-step-content">
+            <h3>Diagnóstico Profundo</h3>
+            <p>Mapeamos todos os riscos e oportunidades jurídicas do seu caso com precisão cirúrgica. Nenhum detalhe escapa à nossa análise inicial.</p>
+          </div>
+        </div>
+        <div class="process-step" data-step="1">
+          <div class="process-step-bar"></div>
+          <div class="process-step-num">02</div>
+          <div class="process-step-content">
+            <h3>Arquitetura Estratégica</h3>
+            <p>Desenvolvemos um plano de ação personalizado e multidimensional, antecipando cenários e definindo os melhores caminhos para seu objetivo.</p>
+          </div>
+        </div>
+        <div class="process-step" data-step="2">
+          <div class="process-step-bar"></div>
+          <div class="process-step-num">03</div>
+          <div class="process-step-content">
+            <h3>Execução Impecável</h3>
+            <p>Nossa equipe executa cada etapa com excelência técnica, mantendo você informado em tempo real sobre cada desenvolvimento relevante.</p>
+          </div>
+        </div>
+        <div class="process-step" data-step="3">
+          <div class="process-step-bar"></div>
+          <div class="process-step-num">04</div>
+          <div class="process-step-content">
+            <h3>Proteção Contínua</h3>
+            <p>O trabalho não termina com o caso. Monitoramos continuamente sua exposição jurídica para evitar futuros riscos antes que se tornem problemas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section diff-section">
+  <div class="container">
+    <div class="section-header" style="max-width:700px">
+      <p class="section-kicker reveal">Diferenciais</p>
+      <h2 class="section-title reveal d1">Por que os melhores<br><em>nos escolhem.</em></h2>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-item reveal">
+        <div class="diff-icon-wrap"><i class="fa-solid fa-brain"></i></div>
+        <div class="diff-text">
+          <h3>Inteligência Aplicada</h3>
+          <p>Combinamos vasta jurisprudência com análise de dados e inteligência de mercado para construir estratégias que outros escritórios simplesmente não enxergam.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal d1">
+        <div class="diff-icon-wrap"><i class="fa-solid fa-clock"></i></div>
+        <div class="diff-text">
+          <h3>Resposta em 24 Horas</h3>
+          <p>Cada cliente tem acesso direto a um sócio responsável. Garantimos resposta a todas as demandas em até 24 horas úteis, sem exceção.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal d2">
+        <div class="diff-icon-wrap"><i class="fa-solid fa-globe"></i></div>
+        <div class="diff-text">
+          <h3>Visão Global</h3>
+          <p>Rede de parceiros estratégicos em mais de 25 países. Assessoramos transações e litígios com impacto internacional com a mesma excelência local.</p>
+        </div>
+      </div>
+      <div class="diff-item reveal d3">
+        <div class="diff-icon-wrap"><i class="fa-solid fa-lock"></i></div>
+        <div class="diff-text">
+          <h3>Sigilo Absoluto</h3>
+          <p>Protocolos rigorosos de confidencialidade e segurança da informação. Seus dados e estratégias jamais sairão do nosso perímetro de proteção.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section class="section cases-section" id="cases">
+  <div class="container">
+    <div class="cases-header reveal">
+      <div>
+        <p class="section-kicker">Resultados Reais</p>
+        <h2 class="section-title">Cases de <em>excelência.</em></h2>
+      </div>
+      <div class="case-nav">
+        <button class="case-nav-btn" id="case-prev" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="case-nav-btn" id="case-next" aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="cases-track-wrap reveal d1">
+      <div class="cases-track" id="cases-track">
+        <div class="case-card">
+          <div class="case-area">Direito Empresarial · M&A</div>
+          <h3 class="case-title">Fusão de R$ 380M para grupo varejista nacional</h3>
+          <p class="case-desc">Estruturamos toda a operação de fusão entre dois grupos varejistas líderes regionais, incluindo due diligence, negociação de SPA e integração pós-fusão.</p>
+          <div class="case-result">
+            <i class="fa-solid fa-trophy case-result-icon"></i>
+            <span class="case-result-text">Operação concluída em 90 dias — 30% abaixo da média do mercado</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-area">Propriedade Intelectual</div>
+          <h3 class="case-title">Recuperação de marca em 12 países simultâneos</h3>
+          <p class="case-desc">Conduzimos processo de nulidade de registro e ação de contrafação para recuperar marcas registradas indevidamente em 12 jurisdições internacionais.</p>
+          <div class="case-result">
+            <i class="fa-solid fa-trophy case-result-icon"></i>
+            <span class="case-result-text">100% das marcas recuperadas — dano evitado: R$ 50M</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-area">Compliance & LGPD</div>
+          <h3 class="case-title">Implementação de programa de compliance para fintech</h3>
+          <p class="case-desc">Desenvolvemos do zero o programa de compliance e privacidade para uma fintech de alto crescimento, incluindo DPO, mapeamento de dados e treinamento de 400 colaboradores.</p>
+          <div class="case-result">
+            <i class="fa-solid fa-trophy case-result-icon"></i>
+            <span class="case-result-text">Zero autuações em 3 anos de operação pós-implementação</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-area">Tributário Estratégico</div>
+          <h3 class="case-title">Recuperação de créditos tributários de R$ 28M</h3>
+          <p class="case-desc">Identificamos e levantamos créditos tributários retroativos em 5 anos de operação de uma indústria química, com tese inovadora reconhecida pelo CARF.</p>
+          <div class="case-result">
+            <i class="fa-solid fa-trophy case-result-icon"></i>
+            <span class="case-result-text">R$ 28M recuperados em 18 meses via administrativa</span>
+          </div>
+        </div>
+        <div class="case-card">
+          <div class="case-area">Startups & Venture</div>
+          <h3 class="case-title">Captação Série B de US$ 15M para healthtech</h3>
+          <p class="case-desc">Assessoramos toda a rodada Série B, desde o term sheet até o closing, negociando liquidation preferences, anti-dilution e proteções para founders.</p>
+          <div class="case-result">
+            <i class="fa-solid fa-trophy case-result-icon"></i>
+            <span class="case-result-text">Founders mantiveram 68% do cap table pós-rodada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section testimonials-section">
+  <div class="container">
+    <p class="section-kicker reveal">Depoimentos</p>
+    <h2 class="section-title reveal d1">O que nossos clientes <em>dizem.</em></h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal d1">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">A Sócrates não apenas resolveu nosso problema — eles transformaram o desafio em uma vantagem competitiva. A profundidade estratégica é incomparável a qualquer escritório com que trabalhei.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <div class="testimonial-name">Dr. Rafael Mendes</div>
+            <div class="testimonial-role">CEO, TechNova Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal d2">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">Nossa rodada de investimento era extremamente complexa. A equipe da Sócrates dominou cada detalhe e nos protegeu em situações que nem havíamos imaginado. Resultado: fechamos em condições excepcionais.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">A</div>
+          <div>
+            <div class="testimonial-name">Ana Luiza Ferreira</div>
+            <div class="testimonial-role">Co-Fundadora, Saúde Digital</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal d3">
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <div class="testimonial-quote-mark">"</div>
+        <p class="testimonial-text">Cinco anos como cliente. Cada ano confirma a escolha. O nível de atenção, a proatividade e a qualidade técnica são consistentemente superiores. A Sócrates é um ativo estratégico do nosso negócio.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <div class="testimonial-name">Marcos Rocha</div>
+            <div class="testimonial-role">Diretor Jurídico, Alfa Holdings</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="container">
+    <p class="section-kicker reveal">Perguntas Frequentes</p>
+    <h2 class="section-title reveal d1">Tudo que você precisa <em>saber.</em></h2>
+    <div class="faq-grid">
+      <div class="faq-list reveal d2">
+        <div class="faq-item open">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Como funciona a primeira consulta?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            <p>A primeira consulta é uma sessão de diagnóstico de 60 minutos com um dos nossos sócios. Analisamos seu caso, identificamos os principais riscos e oportunidades e apresentamos um plano de ação preliminar. Após a consulta, você decide se deseja avançar com o mandato.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Quais são os modelos de honorários?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            <p>Trabalhamos com honorários por projeto, retainer mensal (para assessoria contínua) e honorários de êxito em casos específicos. Após o diagnóstico inicial, apresentamos a estrutura mais adequada para cada situação, sempre com total transparência e sem surpresas.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Vocês atendem clientes fora de São Paulo?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            <p>Sim. Atendemos clientes em todo o Brasil e em operações internacionais. Contamos com parceiros estratégicos em mais de 25 países e realizamos reuniões presenciais, remotas ou em deslocamento conforme a necessidade do cliente.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Como vocês garantem a confidencialidade?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            <p>Adotamos protocolos rigorosos de segurança da informação: comunicações criptografadas, armazenamento em servidores seguros, NDAs com toda a equipe e políticas de clean desk. Estamos em conformidade total com a LGPD e os padrões internacionais de privacidade.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <h3>Qual o prazo médio para início de um mandato?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            <p>Em casos urgentes, podemos iniciar em 24 a 48 horas. Para mandatos complexos, o processo de onboarding e due diligence interna leva de 3 a 5 dias úteis para garantir que você tenha a equipe ideal dedicada ao seu caso.</p>
+          </div>
+        </div>
+      </div>
+      <div class="faq-cta-box reveal-right">
+        <p class="section-kicker" style="font-size:0.65rem;">Contato Direto</p>
+        <h3>Agende sua consulta <em style="font-style:italic;color:var(--gold)">agora.</em></h3>
+        <p>Preencha o formulário e um de nossos sócios entrará em contato em até 2 horas úteis.</p>
+        <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nome</label>
+              <input type="text" class="form-input" placeholder="Seu nome completo" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Empresa</label>
+              <input type="text" class="form-input" placeholder="Sua empresa">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail</label>
+            <input type="email" class="form-input" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Área de Interesse</label>
+            <select class="form-select">
+              <option value="">Selecione uma área</option>
+              <option>Direito Empresarial</option>
+              <option>Propriedade Intelectual</option>
+              <option>Compliance & LGPD</option>
+              <option>Tributário Estratégico</option>
+              <option>Startups & Venture</option>
+              <option>Arbitragem & Litígio</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descreva brevemente sua necessidade</label>
+            <textarea class="form-textarea" placeholder="Conte-nos sobre o desafio ou oportunidade que você enfrenta..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            Enviar Solicitação <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+        <div class="form-success" id="form-success">
+          <i class="fa-solid fa-circle-check"></i>
+          Mensagem enviada!<br>
+          <span style="font-family:var(--font-body);font-size:0.9rem;color:var(--muted);display:block;margin-top:0.5rem;">Retornaremos em até 2 horas úteis.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="section cta-section" id="contato">
+  <div class="container" style="max-width:1400px">
+    <div class="cta-inner">
+      <div class="cta-left reveal-left">
+        <p class="section-kicker">Próximo Passo</p>
+        <h2>Seu futuro jurídico começa com uma <em>conversa.</em></h2>
+        <p>Mais de 520 clientes já confiaram seus casos mais críticos à Sócrates. Junte-se a eles.</p>
+        <a href="https://wa.me/5511999999999" class="btn-gold" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> Falar pelo WhatsApp
+        </a>
+      </div>
+      <div class="cta-right reveal-right">
+        <a href="https://wa.me/5511999999999" class="contact-option" target="_blank" rel="noopener">
+          <div class="contact-option-icon green"><i class="fa-brands fa-whatsapp"></i></div>
+          <div>
+            <div class="contact-option-title">WhatsApp Direto</div>
+            <div class="contact-option-sub">Resposta em minutos</div>
+          </div>
+          <i class="fa-solid fa-arrow-right contact-option-arrow"></i>
+        </a>
+        <a href="tel:+551133334444" class="contact-option">
+          <div class="contact-option-icon gold"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <div class="contact-option-title">(11) 3333-4444</div>
+            <div class="contact-option-sub">Seg–Sex, 8h às 20h</div>
+          </div>
+          <i class="fa-solid fa-arrow-right contact-option-arrow"></i>
+        </a>
+        <a href="mailto:contato@socrates.adv.br" class="contact-option">
+          <div class="contact-option-icon email"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <div class="contact-option-title">contato@socrates.adv.br</div>
+            <div class="contact-option-sub">Resposta em até 2h úteis</div>
+          </div>
+          <i class="fa-solid fa-arrow-right contact-option-arrow"></i>
+        </a>
+        <a href="#faq" class="contact-option">
+          <div class="contact-option-icon" style="background:var(--bg-3);border:1px solid var(--border);color:var(--gold)"><i class="fa-solid fa-calendar"></i></div>
+          <div>
+            <div class="contact-option-title">Agendar Reunião</div>
+            <div class="contact-option-sub">Presencial ou videoconferência</div>
+          </div>
+          <i class="fa-solid fa-arrow-right contact-option-arrow"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="#" class="footer-logo">SÓCRATES<span class="footer-logo-dot">.</span></a>
+        <p class="footer-tagline">Advocacia estratégica de alto desempenho.<br>São Paulo · Brasil · Internacional</p>
+      </div>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Direito Empresarial</a></li>
+          <li><a href="#servicos">Propriedade Intelectual</a></li>
+          <li><a href="#servicos">Compliance & LGPD</a></li>
+          <li><a href="#servicos">Tributário</a></li>
+          <li><a href="#servicos">Startups</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Escritório</h4>
+        <ul>
+          <li><a href="#processo">Nossa Metodologia</a></li>
+          <li><a href="#cases">Cases</a></li>
+          <li><a href="#faq">Perguntas Frequentes</a></li>
+          <li><a href="#">Política de Privacidade</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="tel:+551133334444">(11) 3333-4444</a></li>
+          <li><a href="mailto:contato@socrates.adv.br">contato@socrates.adv.br</a></li>
+          <li><a href="#">Av. Paulista, 1000 — SP</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 SÓCRATES Advocacia Estratégica. Todos os direitos reservados. OAB/SP 000.000.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px';
+  cursor.style.top = my+'px';
+});
+
+function animRing(){
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  cursorRing.style.left = rx+'px';
+  cursorRing.style.top = ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('a,button,.faq-question,.area-card,.case-card,.testimonial-card,.diff-item,.process-step,.stat-item,.contact-option').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+});
+
+// ── PROGRESS BAR ──
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  progressBar.style.width = pct + '%';
+});
+
+// ── NAV SCROLL ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── MOBILE NAV ──
+document.getElementById('nav-toggle').addEventListener('click', () => {
+  document.getElementById('mobile-nav').classList.add('open');
+});
+document.getElementById('mobile-nav-close').addEventListener('click', closeMobileNav);
+function closeMobileNav(){ document.getElementById('mobile-nav').classList.remove('open'); }
+
+// ── CANVAS BG ──
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let W,H,particles=[];
+
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i=0;i<60;i++){
+    particles.push({
+      x: Math.random()*1920,
+      y: Math.random()*1080,
+      r: Math.random()*1.5+0.3,
+      vx: (Math.random()-0.5)*0.15,
+      vy: (Math.random()-0.5)*0.15,
+      opacity: Math.random()*0.4+0.05
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(201,168,76,${p.opacity})`;
+      ctx.fill();
+    });
+    // draw faint connections
+    for(let i=0;i<particles.length;i++){
+      for(let j=i+1;j<particles.length;j++){
+        const dx = particles[i].x-particles[j].x;
+        const dy = particles[i].y-particles[j].y;
+        const d = Math.sqrt(dx*dx+dy*dy);
+        if(d<150){
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x,particles[i].y);
+          ctx.lineTo(particles[j].x,particles[j].y);
+          ctx.strokeStyle = `rgba(201,168,76,${0.05*(1-d/150)})`;
+          ctx.lineWidth=0.5;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+const revObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('visible'); revObserver.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin:'0px 0px -60px 0px' });
+revealEls.forEach(el => revObserver.observe(el));
+
+// ── COUNTERS ──
+const counters = document.querySelectorAll('.stat-num');
+let counted = false;
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !counted){
+      counted = true;
+      counters.forEach(el => {
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        let start = 0;
+        const duration = 2200;
+        const step = target / (duration / 16);
+        const tick = () => {
+          start += step;
+          if(start < target){
+            el.textContent = Math.ceil(start) + suffix;
+            requestAnimationFrame(tick);
+          } else {
+            el.textContent = target + suffix;
+          }
+        };
+        tick();
+      });
+    }
+  });
+}, { threshold: 0.5 });
+const statsBar = document.querySelector('.stats-bar');
+if(statsBar) countObserver.observe(statsBar);
+
+// ── PROCESS STEPS ──
+const processSteps = document.querySelectorAll('.process-step');
+processSteps.forEach(step => {
+  step.addEventListener('click', () => {
+    processSteps.forEach(s => s.classList.remove('active'));
+    step.classList.add('active');
+  });
+});
+
+// Auto-advance process steps
+let currentStep = 0;
+setInterval(() => {
+  processSteps.forEach(s => s.classList.remove('active'));
+  currentStep = (currentStep + 1) % processSteps.length;
+  processSteps[currentStep].classList.add('active');
+}, 4000);
+
+// ── CASES SLIDER ──
+const casesTrack = document.getElementById('cases-track');
+let caseOffset = 0;
+const cardWidth = 380 + 24; // card min-width + gap
+const totalCards = casesTrack.children.length;
+
+document.getElementById('case-next').addEventListener('click', () => {
+  caseOffset = Math.min(caseOffset + cardWidth, (totalCards - 3) * cardWidth);
+  casesTrack.style.transform = `translateX(-${caseOffset}px)`;
+});
+document.getElementById('case-prev').addEventListener('click', () => {
+  caseOffset = Math.max(caseOffset - cardWidth, 0);
+  casesTrack.style.transform = `translateX(-${caseOffset}px)`;
+});
+
+// ── FAQ ──
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isOpen = item.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+// init open state
+document.querySelectorAll('.faq-item.open').forEach(i => {
+  i.querySelector('.faq-answer').style.maxHeight = i.querySelector('.faq-answer').scrollHeight + 'px';
+});
+
+// ── FORM SUBMIT ──
+function handleSubmit(e){
+  e.preventDefault();
+  const form = document.getElementById('contact-form');
+  const success = document.getElementById('form-success');
+  const btn = form.querySelector('.form-submit');
+  btn.textContent = 'Enviando...';
+  btn.disabled = true;
+  setTimeout(() => {
+    form.style.display = 'none';
+    success.style.display = 'block';
+    showToast('Mensagem enviada! Retornaremos em breve.');
+  }, 1200);
+}
+
+// ── TOAST ──
+function showToast(msg){
+  const toast = document.getElementById('toast');
+  document.getElementById('toast-text').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 4000);
+}
+
+// ── SMOOTH ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); closeMobileNav(); }
+  });
+});
+</script>
+</body>
+</html>
